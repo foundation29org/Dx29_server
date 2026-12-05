@@ -15,8 +15,25 @@ var options = {
      extName: '.hbs'
  };
 
- var transporter = nodemailer.createTransport(TRANSPORTER_OPTIONS);
+ // disableFileAccess: ningun adjunto puede leerse de una ruta del servidor.
+ var transporter = nodemailer.createTransport({ ...TRANSPORTER_OPTIONS, disableFileAccess: true });
  transporter.use('compile', hbs(options));
+
+// El PDF llega del navegador como "data:application/pdf;...;base64,...". Si llega otra cosa (una ruta de
+// fichero o una URL), nodemailer la leeria del servidor o de internet y la mandaria por correo.
+const PDF_DATA_URL = /^data:application\/pdf;(?:[A-Za-z-]+=[A-Za-z0-9._-]+;)*base64,[A-Za-z0-9+\/]+={0,2}$/;
+const MAX_PDF_DATA_URL_LENGTH = 40 * 1024 * 1024; // el cuerpo de la peticion admite 50 MB
+const SAFE_LANG = /^[a-z]{2}(?:-[A-Za-z]{2})?$/;
+const SAFE_EMAIL = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
+
+function isSafeRequest(email, lang, pdfBase64) {
+  if (typeof email !== 'string' || email.length > 254 || !SAFE_EMAIL.test(email)) return false;
+  if (typeof lang !== 'string' || !SAFE_LANG.test(lang)) return false;
+  if (pdfBase64 !== undefined) {
+    if (typeof pdfBase64 !== 'string' || pdfBase64.length > MAX_PDF_DATA_URL_LENGTH || !PDF_DATA_URL.test(pdfBase64)) return false;
+  }
+  return true;
+}
 
 function sendMailSupport (email, lang, role, supportStored){
   const decoded = new Promise((resolve, reject) => {
@@ -63,6 +80,9 @@ function sendMailSupport (email, lang, role, supportStored){
 }
 
 function sendMailResultsUndiagnosed (email, msg, symptoms, diseases, lang, dateHeader, pdfBase64){
+  if (typeof pdfBase64 !== 'string' || !isSafeRequest(email, lang, pdfBase64)) {
+    return Promise.reject({ status: 400, message: 'Invalid request' })
+  }
 
   const decoded = new Promise((resolve, reject) => {
 
@@ -148,6 +168,9 @@ function sendMailResultsUndiagnosed (email, msg, symptoms, diseases, lang, dateH
 }
 
 function sendMailResultsDiagnosed (email, msg, symptoms, disease, lang, dateHeader, pdfBase64){
+  if (typeof pdfBase64 !== 'string' || !isSafeRequest(email, lang, pdfBase64)) {
+    return Promise.reject({ status: 400, message: 'Invalid request' })
+  }
 
   const decoded = new Promise((resolve, reject) => {
 
@@ -233,6 +256,9 @@ function sendMailResultsDiagnosed (email, msg, symptoms, disease, lang, dateHead
 }
 
 function sendRevolution (email, lang, bodyAttachments){
+  if (!isSafeRequest(email, lang)) {
+    return Promise.reject({ status: 400, message: 'Invalid request' })
+  }
 
   const decoded = new Promise((resolve, reject) => {
 
