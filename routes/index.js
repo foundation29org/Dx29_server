@@ -11,7 +11,6 @@ const f29gatewayCtrl = require('../services/f29gateway')
 const dx29webCtrl = require('../services/dx29web')
 const f29patientgroupsCtrl = require('../services/f29patientGroups')
 const sendEmailCtrl = require('../services/sendEmails')
-const blobOpenDx29Ctrl = require('../services/blobOpenDx29')
 const wikiCtrl = require('../services/wikipedia')
 const supportCtrl = require('../controllers/all/support')
 const clinicalTrialsCtrl = require('../services/clinicaltrials')
@@ -37,7 +36,6 @@ api.post('/sendEmailResultsUndiagnosed', sendEmailCtrl.sendResultsUndiagnosed)
 api.post('/sendEmailResultsDiagnosed', sendEmailCtrl.sendResultsDiagnosed)
 api.post('/sendEmailRevolution', sendEmailCtrl.sendRevolution)
 
-api.post('/chekedSymptomsOpenDx29', blobOpenDx29Ctrl.chekedSymptomsOpenDx29)
 
 //gateway
 api.post('/gateway/Diagnosis/calculate/:lang', f29gatewayCtrl.calculateDiagnosis)
