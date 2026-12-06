@@ -18,8 +18,6 @@ module.exports = {
     blobAccountUrl: undefined,
   },
   f29bio: undefined, // f29Bio sevice URL
-  f29ncr: undefined, // f29Bio sevice URL
-  ncrBearer: process.env.NCRBEARER, // If you are developing, add a second parameter with "||" and the ncr bearer, in prod the first
   translationKey: process.env.TRANSLATION_KEY, // If you are developing, add a second parameter with "||" and the translation service key, in prod the first
   translationCategory: process.env.TRANSLATION_CATEGORY, // If you are developing, add a second parameter with "||" and a translation category, in prod the first,
   dx29Gateway: process.env.DX29GATEWAY, // ACA Gateway, e.g. https://dx29-apigateway.<env>.northeurope.azurecontainerapps.io
