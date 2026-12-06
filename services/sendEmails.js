@@ -36,6 +36,5 @@ function sendRevolution (req, res){
 
 module.exports = {
 	sendResultsUndiagnosed,
-  sendResultsDiagnosed,
-  sendRevolution
+  sendResultsDiagnosed
 }

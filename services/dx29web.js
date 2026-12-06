@@ -2,13 +2,25 @@
 const config = require('../config')
 const { jsonRequest, appendQuery, pipeProxy } = require('./httpClient')
 
+const SAFE_SEGMENT = /^[A-Za-z0-9_-]{1,40}$/
+
+function validSegments (req, res) {
+  if (!SAFE_SEGMENT.test(req.params.lang || '') || !SAFE_SEGMENT.test(req.params.resource || '')) {
+    res.status(400).send('Invalid request')
+    return false
+  }
+  return true
+}
+
 function proxyF29Bio (req, res) {
+  if (!validSegments(req, res)) return
   const lang = req.params.lang
   const resource = req.params.resource
   proxy(req, res, resource + '/' + lang)
 }
 
 function proxyDiseaseF29Bio (req, res) {
+  if (!validSegments(req, res)) return
   const lang = req.params.lang
   const resource = req.params.resource
   proxy(req, res, 'disease/' + resource + '/' + lang)
