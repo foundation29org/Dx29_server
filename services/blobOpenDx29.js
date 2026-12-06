@@ -13,7 +13,26 @@ const blobServiceOpenDx = new storage.BlobServiceClient(
 
   // Rutas anonimas: solo se aceptan objetos JSON de tamano razonable (el limite global del servidor es 50 MB).
   const MAX_OPEN_DATA_BYTES = 5 * 1024 * 1024;
+  // Limite por IP en memoria (una instancia): 30 escrituras cada 10 min. Una persona usa estas rutas una o dos veces por sesion.
+  const WINDOW_MS = 10 * 60 * 1000;
+  const MAX_WRITES = 30;
+  const hits = new Map();
+  function tooManyWrites(req) {
+    const ip = String(req.headers['x-forwarded-for'] || req.ip || '').split(',')[0].trim();
+    const now = Date.now();
+    const recent = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
+    if (recent.length >= MAX_WRITES) { hits.set(ip, recent); return true; }
+    recent.push(now);
+    hits.set(ip, recent);
+    if (hits.size > 5000) { for (const [k, v] of hits) { if (!v.some(t => now - t < WINDOW_MS)) hits.delete(k); } }
+    return false;
+  }
+
   function serializeBody(req, res) {
+    if (tooManyWrites(req)) {
+      res.status(429).send({ message: 'Too many requests' });
+      return null;
+    }
     if (!req.body || typeof req.body !== 'object') {
       res.status(400).send({ message: 'Invalid request' });
       return null;
