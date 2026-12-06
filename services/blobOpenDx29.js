@@ -11,6 +11,21 @@ const blobServiceOpenDx = new storage.BlobServiceClient(
     sharedKeyCredentialOpenDx
   );
 
+  // Rutas anonimas: solo se aceptan objetos JSON de tamano razonable (el limite global del servidor es 50 MB).
+  const MAX_OPEN_DATA_BYTES = 5 * 1024 * 1024;
+  function serializeBody(req, res) {
+    if (!req.body || typeof req.body !== 'object') {
+      res.status(400).send({ message: 'Invalid request' });
+      return null;
+    }
+    const text = JSON.stringify(req.body);
+    if (Buffer.byteLength(text) > MAX_OPEN_DATA_BYTES) {
+      res.status(413).send({ message: 'Payload too large' });
+      return null;
+    }
+    return text;
+  }
+
   async function createBlob(containerName, data, fileNameToSave){
     const containerClient = blobServiceOpenDx.getContainerClient(containerName);
     const content = data;
@@ -19,7 +34,8 @@ const blobServiceOpenDx = new storage.BlobServiceClient(
   }
 
   async function createBlobOpenDx29(req, res){
-    var symptoms = JSON.stringify(req.body);
+    var symptoms = serializeBody(req, res);
+    if (symptoms === null) return;
     var now = new Date();
       var y = now.getFullYear();
       var m = now.getMonth() + 1;
@@ -51,7 +67,8 @@ const blobServiceOpenDx = new storage.BlobServiceClient(
   }
 
   async function chekedSymptomsOpenDx29(req, res){
-    var symptoms = JSON.stringify(req.body);
+    var symptoms = serializeBody(req, res);
+    if (symptoms === null) return;
     var now = new Date();
       var y = now.getFullYear();
       var m = now.getMonth() + 1;
@@ -72,7 +89,8 @@ const blobServiceOpenDx = new storage.BlobServiceClient(
   }
 
   async function createBlobOpenTimelineDx29(req, res){
-    var symptoms = JSON.stringify(req.body);
+    var symptoms = serializeBody(req, res);
+    if (symptoms === null) return;
     var now = new Date();
       var y = now.getFullYear();
       var m = now.getMonth() + 1;
