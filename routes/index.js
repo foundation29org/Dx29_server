@@ -4,7 +4,6 @@
 const express = require('express')
 
 const langCtrl = require('../controllers/all/lang')
-const f29ncrserviceCtrl = require('../services/f29ncr')
 const f29apiv2serviceCtrl = require('../services/f29apiv2')
 const f29bioserviceCtrl = require('../services/f29bio')
 const f29azureserviceCtrl = require('../services/f29azure')
@@ -24,9 +23,6 @@ api.get('/langs/',  langCtrl.getLangs)
 
 //Support
 api.post('/homesupport/', supportCtrl.sendMsgLogoutSupport)
-
-//services f29ncr
-api.post('/annotate_batch/', f29ncrserviceCtrl.getAnnotate_batch)
 
 //services dx29V2API
 api.post('/callTextAnalytics', f29apiv2serviceCtrl.callTextAnalytics)
