@@ -255,54 +255,8 @@ function sendMailResultsDiagnosed (email, msg, symptoms, disease, lang, dateHead
   return decoded
 }
 
-function sendRevolution (email, lang, bodyAttachments){
-  if (!isSafeRequest(email, lang)) {
-    return Promise.reject({ status: 400, message: 'Invalid request' })
-  }
-
-  const decoded = new Promise((resolve, reject) => {
-
-    //var mydata = JSON.stringify(data);
-
-    var maillistbcc = [
-      'maria.larrabe@foundation29.org'
-    ];
-
-    var mailOptions = {};
-    var subjectlang = 'Dx29 Revolution';
-
-    if(lang=='es'){
-      subjectlang='Revolución de Dx29';
-    }
-
-    mailOptions = {
-      to: email,
-      from: TRANSPORTER_OPTIONS.auth.user,
-      bcc: maillistbcc,
-      subject: subjectlang,
-      template: 'send_mail_revolution/_'+lang
-    };
-    
-    transporter.sendMail(mailOptions, function(error, info){
-      if (error) {
-        console.log(error);
-        console.log(info);
-        reject({
-          status: 401,
-          message: 'Fail sending email'
-        })
-      } else {
-        resolve("ok")
-      }
-    });
-
-  });
-  return decoded
-}
-
 module.exports = {
   sendMailSupport,
   sendMailResultsUndiagnosed,
-  sendMailResultsDiagnosed,
-  sendRevolution
+  sendMailResultsDiagnosed
 }

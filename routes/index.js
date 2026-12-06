@@ -10,6 +10,8 @@ const f29azureserviceCtrl = require('../services/f29azure')
 const f29gatewayCtrl = require('../services/f29gateway')
 const dx29webCtrl = require('../services/dx29web')
 const f29patientgroupsCtrl = require('../services/f29patientGroups')
+const { limitByIp } = require('../services/rateLimit')
+const emailLimit = limitByIp(10, 60 * 60 * 1000) // 10 correos por hora y por IP
 const sendEmailCtrl = require('../services/sendEmails')
 const wikiCtrl = require('../services/wikipedia')
 const supportCtrl = require('../controllers/all/support')
@@ -21,7 +23,7 @@ const api = express.Router()
 api.get('/langs/',  langCtrl.getLangs)
 
 //Support
-api.post('/homesupport/', supportCtrl.sendMsgLogoutSupport)
+api.post('/homesupport/', emailLimit, supportCtrl.sendMsgLogoutSupport)
 
 //services dx29V2API
 api.post('/callTextAnalytics', f29apiv2serviceCtrl.callTextAnalytics)
@@ -32,9 +34,8 @@ api.post('/Translation/document/translate', f29bioserviceCtrl.getTranslationDict
 //services f29azure
 api.post('/getDetectLanguage', f29azureserviceCtrl.getDetectLanguage)
 
-api.post('/sendEmailResultsUndiagnosed', sendEmailCtrl.sendResultsUndiagnosed)
-api.post('/sendEmailResultsDiagnosed', sendEmailCtrl.sendResultsDiagnosed)
-api.post('/sendEmailRevolution', sendEmailCtrl.sendRevolution)
+api.post('/sendEmailResultsUndiagnosed', emailLimit, sendEmailCtrl.sendResultsUndiagnosed)
+api.post('/sendEmailResultsDiagnosed', emailLimit, sendEmailCtrl.sendResultsDiagnosed)
 
 
 //gateway
