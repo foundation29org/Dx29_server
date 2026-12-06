@@ -37,9 +37,7 @@ api.post('/sendEmailResultsUndiagnosed', sendEmailCtrl.sendResultsUndiagnosed)
 api.post('/sendEmailResultsDiagnosed', sendEmailCtrl.sendResultsDiagnosed)
 api.post('/sendEmailRevolution', sendEmailCtrl.sendRevolution)
 
-api.post('/blobOpenDx29', blobOpenDx29Ctrl.createBlobOpenDx29)
 api.post('/chekedSymptomsOpenDx29', blobOpenDx29Ctrl.chekedSymptomsOpenDx29)
-api.post('/blobOpenDx29Timeline', blobOpenDx29Ctrl.createBlobOpenTimelineDx29)
 
 //gateway
 api.post('/gateway/Diagnosis/calculate/:lang', f29gatewayCtrl.calculateDiagnosis)
