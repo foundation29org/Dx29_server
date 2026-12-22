@@ -11,10 +11,6 @@
 
 <!-- agents-md:end overview -->
 
-## Project overview
-
-TODO(agent): in three to six bullets, explain what this project does, who uses it, and which other repositories, APIs or Azure services it talks to. Use the README and the code, not guesses.
-
 <!-- agents-md:begin commands -->
 
 ## Setup, build and test commands
@@ -30,27 +26,20 @@ Verified by CI: `.github/workflows/ci.yml` → job `node`.
 - Install dependencies: `npm ci`
 - Create the config files from the samples: `for f in *.sample; do cp -n "$f" "${f%.sample}"; done`
 - Syntax check: CI runs `node --check` on every `.js`, `.cjs` and `.mjs` file outside `node_modules`.
-- Other npm scripts: `start`, `serve`
+- Start it locally: `npm run serve`
+- Other npm scripts: `start`
 
 CI does not run automated tests for this repository yet.
 
+### Local configuration
+
+The real configuration is not in the repository. Create it from these sample files and never commit it:
+
+- `config.js.sample` → `config.js`
+
+The sample files only show which values are needed. Ask the team where the real values come from (for example, which Azure Key Vault): do not guess them and do not use production values.
+
 <!-- agents-md:end commands -->
-
-## Project structure and entry points
-
-TODO(agent): list the entry points (for example `src/main.ts`, `server.js`, `app.py`), the main folders and what lives in each, and the files that are most often changed.
-
-## Running locally
-
-TODO(agent): explain how to start the project on a developer machine, which environment variables or config files it needs (names only, never values) and which external services must be reachable.
-
-## Code style and conventions
-
-TODO(agent): note the conventions that the code follows and a linter does not enforce: naming, folder layout, state management, error handling, translations.
-
-## Testing instructions
-
-TODO(agent): explain how to add and run tests for a change, and what to check by hand when there are no automated tests.
 
 <!-- agents-md:begin common -->
 
@@ -76,9 +65,7 @@ Every change follows the same flow, whether a person or an agent makes it, local
 
 ## Keeping this file up to date
 
-This file has two kinds of content:
-
 - **Blocks between `agents-md:begin` and `agents-md:end` markers** are generated from the repository settings and its CI workflow by [foundation29org/.github](https://github.com/foundation29org/.github). Do not edit them here: change the CI workflow or the template, and the next sync updates them.
-- **Sections marked `TODO(agent)`** are for whoever works on this repository next. If you are an AI agent and you find a `TODO(agent)` marker, explore the code, replace the marker with what you found, keep it short and factual, and include the change in your pull request. Do not invent anything you have not checked in the code.
+- **Anything outside the markers belongs to the team that works on this repository.** Add your own sections there when an agent needs something it cannot read from the code, for example where the local secrets come from or which services must be running. The sync never changes them.
 
 <!-- agents-md:end common -->
