@@ -3,6 +3,10 @@
 const { TRANSPORTER_OPTIONS, client_server, blobAccessToken } = require('../config')
 const nodemailer = require('nodemailer')
 var hbs = require('nodemailer-express-handlebars')
+const { createQuota, cleanResults } = require('./mailSafety')
+
+const takeResultsQuota = createQuota(30, 5) // correos de resultados por hora: en total y por destinatario
+const takeSupportQuota = createQuota(30, 30) // mensajes de soporte por hora
 
 var options = {
      viewEngine: {
@@ -36,6 +40,8 @@ function isSafeRequest(email, lang, pdfBase64) {
 }
 
 function sendMailSupport (email, lang, role, supportStored){
+  if (!takeSupportQuota('support')) return Promise.reject({ status: 429, message: 'Too many emails' })
+
   const decoded = new Promise((resolve, reject) => {
     var urlImg = 'https://www.dx29.ai/assets/img/logo-Dx29.png';
     var attachments = [];
@@ -83,6 +89,13 @@ function sendMailResultsUndiagnosed (email, msg, symptoms, diseases, lang, dateH
   if (typeof pdfBase64 !== 'string' || !isSafeRequest(email, lang, pdfBase64)) {
     return Promise.reject({ status: 400, message: 'Invalid request' })
   }
+  const clean = cleanResults({ msg, symptoms, diseases: diseases, dateHeader })
+  if (!clean) return Promise.reject({ status: 400, message: 'Invalid request' })
+  if (!takeResultsQuota(email)) return Promise.reject({ status: 429, message: 'Too many emails' })
+  msg = clean.msg
+  symptoms = clean.symptoms
+  diseases = clean.diseases
+  dateHeader = clean.dateHeader
 
   const decoded = new Promise((resolve, reject) => {
 
@@ -171,6 +184,13 @@ function sendMailResultsDiagnosed (email, msg, symptoms, disease, lang, dateHead
   if (typeof pdfBase64 !== 'string' || !isSafeRequest(email, lang, pdfBase64)) {
     return Promise.reject({ status: 400, message: 'Invalid request' })
   }
+  const clean = cleanResults({ msg, symptoms, diseases: disease, dateHeader })
+  if (!clean) return Promise.reject({ status: 400, message: 'Invalid request' })
+  if (!takeResultsQuota(email)) return Promise.reject({ status: 429, message: 'Too many emails' })
+  msg = clean.msg
+  symptoms = clean.symptoms
+  disease = clean.diseases
+  dateHeader = clean.dateHeader
 
   const decoded = new Promise((resolve, reject) => {
 
