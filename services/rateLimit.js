@@ -24,4 +24,26 @@ function limitByIp (max, windowMs) {
   }
 }
 
-module.exports = { limitByIp }
+// Tope conjunto para todos los clientes: la IP llega en cabeceras que se pueden falsear.
+function limitTotal (max, windowMs) {
+  let count = 0
+  let reset = 0
+  return function (req, res, next) {
+    const now = Date.now()
+    if (now >= reset) {
+      count = 0
+      reset = now + windowMs
+    }
+    if (++count > max) return res.status(429).send({ message: 'Too many requests' })
+    next()
+  }
+}
+
+function maxBody (bytes) {
+  return function (req, res, next) {
+    if (JSON.stringify(req.body || {}).length > bytes) return res.status(413).send({ message: 'Text too long' })
+    next()
+  }
+}
+
+module.exports = { limitByIp, limitTotal, maxBody }
