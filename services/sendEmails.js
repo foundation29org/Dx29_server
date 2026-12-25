@@ -7,7 +7,7 @@ function sendResultsUndiagnosed (req, res){
       res.status(200).send({ message: 'Email sent '})
     })
     .catch(response => {
-      res.status(400).send({ message: 'Fail sending email'})
+      res.status(response && response.status === 429 ? 429 : 400).send({ message: 'Fail sending email'})
     })
 
 }
@@ -18,7 +18,7 @@ function sendResultsDiagnosed (req, res){
       res.status(200).send({ message: 'Email sent '})
     })
     .catch(response => {
-      res.status(400).send({ message: 'Fail sending email'})
+      res.status(response && response.status === 429 ? 429 : 400).send({ message: 'Fail sending email'})
     })
 
 }
@@ -29,7 +29,7 @@ function sendRevolution (req, res){
       res.status(200).send({ message: 'Email sent '})
     })
     .catch(response => {
-      res.status(400).send({ message: 'Fail sending email'})
+      res.status(response && response.status === 429 ? 429 : 400).send({ message: 'Fail sending email'})
     })
 
 }
