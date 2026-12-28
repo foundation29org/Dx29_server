@@ -101,10 +101,6 @@ function sendMailResultsUndiagnosed (email, msg, symptoms, diseases, lang, dateH
 
     //var mydata = JSON.stringify(data);
 
-    var maillistbcc = [
-      'maria.larrabe@foundation29.org'
-    ];
-
     var mailOptions = {};
     var subjectlang = 'Dx29 results';
 
@@ -127,7 +123,6 @@ function sendMailResultsUndiagnosed (email, msg, symptoms, diseases, lang, dateH
       mailOptions = {
         to: email,
         from: TRANSPORTER_OPTIONS.auth.user,
-        bcc: maillistbcc,
         subject: subjectlang,
         template: 'send_mail_results_und/no_msg_'+lang,
         context: {
@@ -145,7 +140,6 @@ function sendMailResultsUndiagnosed (email, msg, symptoms, diseases, lang, dateH
       mailOptions = {
         to: email,
         from: TRANSPORTER_OPTIONS.auth.user,
-        bcc: maillistbcc,
         subject: subjectlang,
         template: 'send_mail_results_und/with_msg_'+lang,
         context: {
@@ -196,10 +190,6 @@ function sendMailResultsDiagnosed (email, msg, symptoms, disease, lang, dateHead
 
     //var mydata = JSON.stringify(data);
 
-    var maillistbcc = [
-      'maria.larrabe@foundation29.org'
-    ];
-
     var mailOptions = {};
     var subjectlang = 'Dx29 results';
 
@@ -222,7 +212,6 @@ function sendMailResultsDiagnosed (email, msg, symptoms, disease, lang, dateHead
       mailOptions = {
         to: email,
         from: TRANSPORTER_OPTIONS.auth.user,
-        bcc: maillistbcc,
         subject: subjectlang,
         template: 'send_mail_results_diag/no_msg_'+lang,
         context: {
@@ -240,7 +229,6 @@ function sendMailResultsDiagnosed (email, msg, symptoms, disease, lang, dateHead
       mailOptions = {
         to: email,
         from: TRANSPORTER_OPTIONS.auth.user,
-        bcc: maillistbcc,
         subject: subjectlang,
         template: 'send_mail_results_diag/with_msg_'+lang,
         context: {
