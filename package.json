@@ -23,7 +23,7 @@
     "wikijs": "6.4.1"
   },
   "devDependencies": {
-    "nodemon": "3.1.14"
+    "nodemon": "3.1.15"
   },
   "overrides": {
     "handlebars": "4.7.10",
