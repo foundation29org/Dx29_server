@@ -29,7 +29,7 @@
     "handlebars": "4.7.10",
     "node-fetch": "2.7.0",
     "express-handlebars": {
-      "glob": "^14.0.5"
+      "glob": "^15.0.14"
     },
     "nodemon": {
       "minimatch": "^11.0.22"
